@@ -20,8 +20,17 @@ public:
     string getTitle() const { return title; }
     bool isBorrowed() const { return borrowed; }
 
-    bool borrow() { return false; } // TODO
-    bool giveBack() { return false; } // TODO
+    bool borrow() {
+        if (borrowed) return false;
+        borrowed = true;
+        return true;
+    }
+
+    bool giveBack() {
+        if (!borrowed) return false;
+        borrowed = false;
+        return true;
+    }
 
     virtual string type() const = 0;
     virtual int loanDays() const = 0;
