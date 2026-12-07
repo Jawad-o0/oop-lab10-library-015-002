@@ -5,7 +5,7 @@
 #include <string>
 using namespace std;
 
-// MODEL: Member A completes the TODOs. No cin/cout here, except operator<<.
+// MODEL
 class Item {
 protected:
     int id;
@@ -75,13 +75,46 @@ private:
 
 public:
     Library() { count = 0; nextId = 1; }
-    ~Library() {} // TODO
+    ~Library() {
+        for (int i = 0; i < count; i++) delete items[i];
+    }
 
-    int addBook(string title, string author) { return -1; } // TODO
-    int addDVD(string title, int minutes) { return -1; } // TODO
-    Item* findById(int id) { return nullptr; } // TODO
-    bool borrowItem(int id) { return false; } // TODO
-    bool returnItem(int id) { return false; } // TODO
+    int addBook(string title, string author) {
+        if (count == 20) return -1;
+        int id = nextId;
+        items[count] = new Book(id, title, author);
+        count++;
+        nextId++;
+        return id;
+    }
+
+    int addDVD(string title, int minutes) {
+        if (count == 20) return -1;
+        int id = nextId;
+        items[count] = new DVD(id, title, minutes);
+        count++;
+        nextId++;
+        return id;
+    }
+
+    Item* findById(int id) {
+        for (int i = 0; i < count; i++) {
+            if (items[i]->getId() == id) return items[i];
+        }
+        return nullptr;
+    }
+
+    bool borrowItem(int id) {
+        Item* item = findById(id);
+        if (item == nullptr) return false;
+        return item->borrow();
+    }
+
+    bool returnItem(int id) {
+        Item* item = findById(id);
+        if (item == nullptr) return false;
+        return item->giveBack();
+    }
 
     int size() const { return count; }
     const Item& getItem(int i) const { return *items[i]; }
