@@ -37,7 +37,10 @@ public:
     virtual string details() const = 0;
 
     friend ostream& operator<<(ostream& out, const Item& item) {
-        // TODO
+        out << "[" << item.getId() << "] " << item.type() << ": "
+            << item.getTitle() << " " << item.details() << " - ";
+        if (item.isBorrowed()) out << "Borrowed";
+        else out << "Available";
         return out;
     }
 };
@@ -48,9 +51,9 @@ private:
 
 public:
     Book(int i, string t, string a) : Item(i, t) { author = a; }
-    string type() const override { return ""; } // TODO
-    int loanDays() const override { return 0; } // TODO
-    string details() const override { return ""; } // TODO
+    string type() const override { return "Book"; }
+    int loanDays() const override { return 14; }
+    string details() const override { return "by " + author; }
 };
 
 class DVD : public Item {
@@ -59,9 +62,9 @@ private:
 
 public:
     DVD(int i, string t, int m) : Item(i, t) { minutes = m; }
-    string type() const override { return ""; } // TODO
-    int loanDays() const override { return 0; } // TODO
-    string details() const override { return ""; } // TODO
+    string type() const override { return "DVD"; }
+    int loanDays() const override { return 3; }
+    string details() const override { return "(" + to_string(minutes) + " min)"; }
 };
 
 class Library {
